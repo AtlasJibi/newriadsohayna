@@ -12,4 +12,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Build for Netlify (the default target is Cloudflare, which produces no
+  // Netlify server function and makes every page return "Page not found").
+  nitro: { preset: "netlify" },
 });
