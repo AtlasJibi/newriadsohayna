@@ -1,0 +1,125 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Riad Marrakech design system.
+ * Warm terracotta, sand, deep zellige green, brass gold.
+ * Editorial serif headings, clean sans body.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-terracotta: var(--terracotta);
+  --color-zellige: var(--zellige);
+  --color-brass: var(--brass);
+  --color-sand: var(--sand);
+  --color-clay: var(--clay);
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+
+  --shadow-soft: 0 30px 60px -30px color-mix(in oklab, var(--terracotta) 40%, transparent);
+  --shadow-deep: 0 40px 80px -20px color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  --background: oklch(0.97 0.012 75);
+  --foreground: oklch(0.22 0.025 40);
+
+  --card: oklch(0.985 0.008 75);
+  --card-foreground: oklch(0.22 0.025 40);
+  --popover: oklch(0.985 0.008 75);
+  --popover-foreground: oklch(0.22 0.025 40);
+
+  --primary: oklch(0.38 0.08 165);          /* deep zellige green */
+  --primary-foreground: oklch(0.97 0.012 75);
+
+  --secondary: oklch(0.92 0.022 70);
+  --secondary-foreground: oklch(0.3 0.04 40);
+
+  --muted: oklch(0.93 0.018 70);
+  --muted-foreground: oklch(0.46 0.03 50);
+
+  --accent: oklch(0.68 0.14 45);             /* terracotta */
+  --accent-foreground: oklch(0.99 0.005 75);
+
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.98 0.003 75);
+
+  --border: oklch(0.86 0.022 65);
+  --input: oklch(0.88 0.02 65);
+  --ring: oklch(0.68 0.14 45);
+
+  --terracotta: oklch(0.68 0.14 45);
+  --zellige: oklch(0.45 0.09 165);
+  --brass: oklch(0.74 0.12 80);
+  --sand: oklch(0.88 0.035 75);
+  --clay: oklch(0.78 0.09 35);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "ss02";
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes hero-breathe {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer utilities {
+  .animate-hero { animation: hero-breathe 14s ease-in-out infinite alternate; }
+  .animate-rise { animation: rise-in 1s cubic-bezier(.2,.8,.2,1) both; }
+  .animate-rise-delay { animation: rise-in 1s .2s cubic-bezier(.2,.8,.2,1) both; }
+  .text-balance { text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero, .animate-rise, .animate-rise-delay { animation: none; }
+}
